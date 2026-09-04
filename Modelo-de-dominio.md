@@ -114,16 +114,16 @@ _Invariantes del dominio:_
 3. Consistencia de cantidades: La cantidad asociada a un ítem de la despensa no puede ser un valor negativo.  
 4. Verificabilidad de advertencias: Una advertencia solo se genera con información disponible del producto. Si faltan ingredientes o alérgenos en la fuente externa, el resultado debe indicarse como no verificable. 
 
-### Descripción de los Aggregates
+### Descripción de los Aggregates identificados
 
-**Producto Aggregate**
+**AggregatePreferenciaUsuario**
+- Gestiona las preferencias alimentarias de cada usuario.
+- Permite definir ingredientes a monitorear y configurar la visualización de alertas.
+
+**AgregadoProducto**
 - Representa los productos consultados en Open Food Facts y almacenados internamente.
-- Garantiza la identificación única mediante el código de barras.
+- Garantiza la identificación única mediante el código de barras y concentra la información nutricional asociada.
 
-**Despensa Aggregate**
-- Agrupa los ítems almacenados por cada usuario.
-- Controla las reglas relacionadas con cantidades, vencimientos y estado de consumo.
-
-**Usuario Aggregate**
-- Gestiona el perfil del usuario y sus preferencias alimentarias.
-- Permite configurar alérgenos e ingredientes a vigilar.
+**AgregadoDespensa**
+- Gestiona los ítems almacenados por cada usuario en su despensa.
+- Controla cantidades, fechas de vencimiento, notas y estado de consumo de los productos.
