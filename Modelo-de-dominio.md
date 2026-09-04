@@ -1,9 +1,10 @@
 _Operaciones principales:_
 1. Configurar perfil y preferencias alimentarias: Administrar alérgenos e ingredientes a vigilar.  
-2. Buscar productos: Consultar información en el catálogo público / Open Food Facts por código de barras o texto.  
+2. Buscar productos: Consultar información en el catálogo público / Open Food Facts por código de barras o texto, mostrando el detalle completo cuando este disponible.  
 3. Guardar producto: Persistir un producto externo en la base interna evitando duplicados por código de barras.  
 4. Administrar despensa: Agregar, editar, marcar como consumidos o eliminar ítems con cantidad, unidad, vencimiento y notas.  
 5. Verificar advertencias e incompatibilidades: Evaluar coincidencias entre los productos de la despensa/búsqueda y las preferencias configuradas. 
+6. Panel de administración: los administradores pueden listar usuarios, modificar roles o deshabilitar cuentas y consultar métricas de uso.
 
 _Diagrama conceptual de clases (DDD)_
 
@@ -113,6 +114,8 @@ _Invariantes del dominio:_
 2. Aislamiento de despensa: Cada despensa e ítem pertenece a un único usuario; ningún usuario puede consultar o modificar la despensa de otro.  
 3. Consistencia de cantidades: La cantidad asociada a un ítem de la despensa no puede ser un valor negativo.  
 4. Verificabilidad de advertencias: Una advertencia solo se genera con información disponible del producto. Si faltan ingredientes o alérgenos en la fuente externa, el resultado debe indicarse como no verificable. 
+5. Ciclo de vida de un ítem: un producto consumido no se elimina automáticamente de la base de datos. Se debe decidir si eliminarlo definitivamente o si lo desea conservar como historial de consumo. 
+6. Datos no disponibles: el sistema nunca inventa datos. Si Open Food Facts no tiene información sobre ingredientes o alérgenos, la pantalla debe mostrar "No disponible".
 
 ### Descripción de los Aggregates identificados
 
